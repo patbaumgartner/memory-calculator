@@ -23,9 +23,24 @@ linters:
   settings:
     gocyclo:
       min-complexity: 15
-    
+
     goconst:
       min-occurrences: 3
+
+    govet:
+      enable:
+        - shadow
+
+    misspell:
+      locale: US
+
+    lll:
+      line-length: 120
+
+    revive:
+      rules:
+        - name: exported
+          arguments: [checkPrivateReceivers, sayRepetitiveInsteadOfStutters]
 
   exclusions:
     rules:
@@ -34,21 +49,6 @@ linters:
       - path: _test\.go
         linters:
           - goconst
-    
-    govet:
-      enable:
-        - shadow
-    
-    misspell:
-      locale: US
-    
-    lll:
-      line-length: 120
-
-    revive:
-      rules:
-        - name: exported
-          arguments: [checkPrivateReceivers, sayRepetitiveInsteadOfStutters]
 
 issues:
   max-issues-per-linter: 0
