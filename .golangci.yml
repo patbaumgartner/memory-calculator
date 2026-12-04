@@ -26,6 +26,14 @@ linters:
     
     goconst:
       min-occurrences: 3
+
+  exclusions:
+    rules:
+      # Repeated flag/label strings in tests are table-driven by design;
+      # forcing constants there hurts readability (goconst became stricter in v2.15).
+      - path: _test\.go
+        linters:
+          - goconst
     
     govet:
       enable:
