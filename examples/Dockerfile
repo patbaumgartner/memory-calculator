@@ -2,13 +2,13 @@
 # Production-ready Dockerfile using memory calculator
 
 # Multi-stage build
-FROM golang:1.25.5-alpine3.21 AS calculator-builder
+FROM golang:1.27-alpine AS calculator-builder
 WORKDIR /build
 COPY . .
 RUN apk add --no-cache make && make build
 
 # Runtime image
-FROM bellsoft/liberica-runtime-container:jdk-21-slim-musl
+FROM bellsoft/liberica-runtime-container:jdk-25-slim-musl
 WORKDIR /app
 
 # Install memory calculator
